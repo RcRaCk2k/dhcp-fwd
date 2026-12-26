@@ -190,6 +190,25 @@ affects messages to clients only; when specifying a bcast-server, this
 option will be ignored.
 .\"
 .TP
+.B broadcastreply \fIifname bool
+When set to \fItrue\fR, replies to clients on \fIifname\fR are always
+sent as link-layer and IP broadcast (destination MAC ff:ff:ff:ff:ff:ff,
+destination IP 255.255.255.255), regardless of the BROADCAST flag in the
+request, the \fIchaddr\fR field and the \fIallow_bcast\fR setting.
+Defaults to \fIfalse\fR.
+
+This is needed when clients are reached over a wireless link whose
+client side is a WiFi client bridge (station mode) without WDS
+(4-address mode). Such a bridge accepts unicast frames only when they
+are addressed to its own MAC address; the devices behind it are hidden
+behind that MAC. A regular reply is sent to the client MAC from
+\fIchaddr\fR, which is not the MAC of the bridge, so the bridge drops it
+and the client never gets an address. A broadcast frame is accepted by
+the bridge and forwarded to the wired side. As the client has no IP
+address yet, the IP destination must be the broadcast address too.
+Because clients do not reliably set the BROADCAST flag and the relay
+cannot detect such a bridge, this has to be enabled per interface.
+.TP
 .B ports \fIifname client-port server-port
 Declares the ports which are used on the specified interface
 \fIifname\fR for client resp. server functionality.

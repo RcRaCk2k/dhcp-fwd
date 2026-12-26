@@ -843,6 +843,7 @@ parse(/*@in@*/char const		fname[],
 	  case 'c'	:  state = 0x0699; break; // chroot
 	  case 'l'	:  state = 0x0700; break; // logfile, loglevel
 	  case 'p'	:  state = 0x0890; break; // pidfile, ports
+	  case 'b'	:  state = 0x0A00; break; // broadcastreply
 	  case tkEOF	:  state = 0xFFFF; break; // end of file
 	  default	:  goto err;
 	}
@@ -878,6 +879,24 @@ parse(/*@in@*/char const		fname[],
 	  iface->port_client = htons(port_client);
 	if (port_server)
 	  iface->port_server = htons(port_server);
+
+	state = 0xFFFE;
+	break;
+      }
+
+      case 0x0A00	:
+	matchStr("roadcastreply"); readBlanks();
+	++state;
+	break;
+
+      case 0x0A01	:
+      {
+	struct InterfaceInfo	*iface;
+	bool			reply_bcast;
+
+	iface = readExistingInterface(&cfg->interfaces);
+	readBool(&reply_bcast);
+	iface->reply_bcast = reply_bcast;
 
 	state = 0xFFFE;
 	break;

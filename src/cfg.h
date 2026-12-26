@@ -63,6 +63,7 @@ struct InterfaceInfo {
 				    byte order. Interesting for has_servers case
 				    only. */
     bool	allow_bcast;	//< honor bcast-flag and send to bcast address?
+    bool	reply_bcast;	//< always send replies to clients as L2+IP broadcast
 
     bool	need_mac;	//< tells if MAC will be required
 
