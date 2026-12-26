@@ -6,6 +6,10 @@ Version 0.11.90 (???)
 	- enhanced systemd supported by adding sd_notify() startup
 	  notification and triggering its watchdog
 
+	- added 'broadcastreply <if> <bool>' configuration tag which forces
+	  replies to clients on an interface to be sent as link-layer and
+	  IP broadcast
+
 
 Version 0.11 (2014-05-30)
 -------------------------

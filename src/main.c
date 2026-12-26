@@ -531,7 +531,13 @@ sendToClient(/*@in@*/struct FdInfo const * const	fd,
   memset(&frame, 0, sizeof frame);
   frame.eth.ether_type = htons(ETHERTYPE_IP);
 
-  if (g_compat_hacks & (1Lu << COMPAT_HACK_CLIENT_ADDRESSING)) {
+  if (iface->reply_bcast) {
+    /* 'broadcastreply <if> true': always send replies to clients as
+     * link-layer and IP broadcast, regardless of the BROADCAST flag, the
+     * 'chaddr' field and the 'allow_bcast' setting of the interface */
+    memset(frame.eth.ether_dhost, 255, sizeof frame.eth.ether_dhost);
+    frame.ip.daddr = INADDR_BROADCAST;
+  } else if (g_compat_hacks & (1Lu << COMPAT_HACK_CLIENT_ADDRESSING)) {
     /* \todo: when there are no complaints, remove me after 2015 */
 
     /* Check whether header contains an ethernet MAC or something else (e.g. a

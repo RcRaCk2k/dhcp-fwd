@@ -190,6 +190,14 @@ affects messages to clients only; when specifying a bcast-server, this
 option will be ignored.
 .\"
 .TP
+.B broadcastreply \fIifname bool
+When set to \fItrue\fR, replies to clients on \fIifname\fR are always
+sent as link-layer and IP broadcast (destination MAC ff:ff:ff:ff:ff:ff,
+destination IP 255.255.255.255), regardless of the BROADCAST flag in the
+request, the \fIchaddr\fR field and the \fIallow_bcast\fR setting.
+Useful for clients which cannot receive unicast replies before they
+have configured their address. Defaults to \fIfalse\fR.
+.TP
 .B ports \fIifname client-port server-port
 Declares the ports which are used on the specified interface
 \fIifname\fR for client resp. server functionality.
